@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONECTA SIN BARRERAS — Concientización, Juegos y Apoyo Ciudadano</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Tone.js para efectos sonoros suaves -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Google Fonts: Fredoka + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animaciones suaves */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* Botones con relieve moderno */
+    .btn-pop {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-pop:active {
+      transform: scale(0.97);
+    }
+
+    /* Ocultar scrollbar en pestañas horizontales */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-sky-100 via-teal-50 to-amber-50">
+
+  <!-- ================= BARRA SUPERIOR Y NAVEGACIÓN DE 4 APARTADOS ================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-500/30 shadow-lg text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Logo y Título -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-400 via-sky-500 to-amber-400 text-slate-950 flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-hands-holding-circle"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-teal-300 via-sky-300 to-amber-300 bg-clip-text text-transparent leading-none">
+              CONECTA SIN BARRERAS
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-300 mt-0.5">
+              Concientización, Juegos, Apoyo y Adaptación Escolar
+            </p>
+          </div>
+        </div>
+
+        <!-- Contador de insignias ganadas en juegos -->
+        <div class="flex items-center gap-2 lg:hidden bg-amber-400/20 border border-amber-400/40 px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-medal text-amber-400"></i>
+          <span id="mobile-badges-count" class="text-xs font-extrabold text-amber-200">0 / 8</span>
+        </div>
+      </div>
+
+      <!-- Navegación Principal (4 Apartados) -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-800 p-1.5 rounded-2xl border border-slate-700">
+        <button onclick="switchMainSection('concientizacion')" id="nav-concientizacion" class="nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-teal-500 text-slate-950 shadow">
+          <i class="fa-solid fa-book-open-reader"></i>
+          <span>1. Concientización</span>
+        </button>
+        <button onclick="switchMainSection('juegos')" id="nav-juegos" class="nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-300 hover:bg-slate-700">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>2. Juegos</span>
+        </button>
+        <button onclick="switchMainSection('apoyo')" id="nav-apoyo" class="nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-300 hover:bg-slate-700">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <span>3. Apoyo Ciudadano</span>
+        </button>
+        <button onclick="switchMainSection('adaptador')" id="nav-adaptador" class="nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-300 hover:bg-slate-700">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>4. Adapta Tareas</span>
+        </button>
+      </nav>
+
+      <!-- Contador Desktop -->
+      <div class="hidden lg:flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 px-3.5 py-2 rounded-2xl">
+        <i class="fa-solid fa-medal text-amber-400 text-base"></i>
+        <div>
+          <p class="text-[10px] uppercase font-extrabold text-amber-300 leading-none">Retos Completados</p>
+          <p id="desktop-badges-count" class="text-xs font-black text-white mt-0.5">0 de 8 Condiciones</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 1: CONCIENTIZACIÓN Y CLASIFICACIÓN DE BAP                         -->
+    <!-- ========================================================================= -->
+    <section id="section-concientizacion" class="animate-fade-in space-y-6">
+      
+      <!-- Banner Introductorio -->
+      <div class="bg-gradient-to-r from-slate-900 via-teal-900 to-sky-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-teal-500/30">
+        <div class="max-w-3xl space-y-2 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-teal-400/20 text-teal-200 border border-teal-400/30 text-xs font-extrabold uppercase tracking-wider">
+            Apartado 1 • Guía Clara y Directa
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">¿Qué son las Discapacidades, los Trastornos y las BAP?</h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Conoce de forma rápida y sin palabras complicadas qué es cada condición y qué obstáculos del entorno impiden que todas las personas participen por igual.
+          </p>
+        </div>
+        <i class="fa-solid fa-universal-access absolute -right-6 -bottom-8 text-[160px] text-teal-400/10 pointer-events-none"></i>
+      </div>
+
+      <!-- EXPLICACIÓN FÁCIL DE QUÉ ES UNA BAP -->
+      <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-md p-6 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Explicado en palabras sencillas
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">¿Qué es una BAP? (Barrera para el Aprendizaje y la Participación)</h3>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl px-4 py-2.5 text-xs text-teal-950 font-semibold max-w-sm">
+            💡 <strong>Regla clave:</strong> La barrera <u>NO está en la persona</u>, sino en un entorno que no fue pensado para todos.
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Imagina que una persona usa silla de ruedas y llega a una escuela donde solo hay escaleras. <strong>El problema no son sus piernas, el problema es que falta una rampa.</strong> A ese obstáculo que impide aprender, convivir o entrar a un lugar se le llama <strong>BAP</strong>. Existen 4 tipos principales:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 font-extrabold text-indigo-950 text-xs uppercase">
+              <span class="text-lg">🏗️</span> 1. Físicas
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Obstáculos en edificios o calles: escaleras sin rampa, banquetas rotas, baños estrechos o salones muy ruidosos.
+            </p>
+          </div>
+
+          <div class="bg-cyan-50/80 border border-cyan-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 font-extrabold text-cyan-950 text-xs uppercase">
+              <span class="text-lg">💬</span> 2. Comunicativas
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Cuando la información no se entiende: videos sin subtítulos, falta de Lengua de Señas, textos en letra minúscula o sin Braille.
+            </p>
+          </div>
+
+          <div class="bg-teal-50/80 border border-teal-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 font-extrabold text-teal-950 text-xs uppercase">
+              <span class="text-lg">📚</span> 3. Pedagógicas
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Formas rígidas de enseñar: tareas muy largas sin dibujos, dar todas las órdenes solo hablando o evaluar igual a todos.
+            </p>
+          </div>
+
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 font-extrabold text-rose-950 text-xs uppercase">
+              <span class="text-lg">🚫</span> 4. Actitudinales
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Prejuicios o rechazo de las personas: burlas, miedo, lástima o creer que "no van a poder lograrlo".
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro por Categoría -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterConditions('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition-all">
+            Todas (8)
+          </button>
+          <button onclick="filterConditions('discapacidad')" id="filter-discapacidad" class="filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-teal-50 transition-all">
+            <i class="fa-solid fa-wheelchair mr-1 text-teal-600"></i> Discapacidades (5)
+          </button>
+          <button onclick="filterConditions('trastorno')" id="filter-trastorno" class="filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-sky-50 transition-all">
+            <i class="fa-solid fa-brain mr-1 text-sky-600"></i> Trastornos del Desarrollo (3)
+          </button>
+        </div>
+        <span class="text-xs text-slate-500 font-medium">
+          <i class="fa-solid fa-circle-info text-teal-600 mr-1"></i> Explora las BAP clasificadas y accesos rápidos
+        </span>
+      </div>
+
+      <!-- Grid de Tarjetas de Concientización -->
+      <div id="awareness-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 2: JUEGOS INTERACTIVOS POR DISCAPACIDAD Y TRASTORNO               -->
+    <!-- ========================================================================= -->
+    <section id="section-juegos" class="hidden animate-fade-in space-y-6">
+      
+      <!-- Banner Juegos -->
+      <div class="bg-gradient-to-r from-sky-700 via-teal-600 to-emerald-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-2 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider">
+            Apartado 2 • Experiencia Interactiva
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">8 Minijuegos: Ponte en sus Zapatos y Elimina Barreras</h2>
+          <p class="text-sm sm:text-base text-sky-50 leading-relaxed">
+            Selecciona una discapacidad o trastorno del neurodesarrollo para jugar un desafío interactivo diseñado específicamente sobre esa condición.
+          </p>
+        </div>
+        <i class="fa-solid fa-puzzle-piece absolute -right-4 -bottom-6 text-[150px] text-white/10 pointer-events-none"></i>
+      </div>
+
+      <!-- Selector de Minijuego -->
+      <div id="games-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Arena de Juego Activa -->
+      <div id="active-game-arena" class="bg-white rounded-3xl border-2 border-teal-200 shadow-xl overflow-hidden">
+        <!-- Generado por JS al elegir juego -->
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 3: GUÍA CIUDADANA ("¿CÓMO BRINDAR APOYO?")                        -->
+    <!-- ========================================================================= -->
+    <section id="section-apoyo" class="hidden animate-fade-in space-y-6">
+      
+      <!-- Banner Apoyo Ciudadano -->
+      <div class="bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-500 rounded-3xl p-6 sm:p-8 text-slate-950 shadow-xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-2 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-slate-950/15 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+            Apartado 3 • Acción Ciudadana
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">¿Cómo Puedo Brindar Apoyo como Ciudadano?</h2>
+          <p class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed">
+            La empatía se demuestra con acciones respetuosas. Elige cualquier condición para descubrir <strong>qué SÍ hacer</strong> y <strong>qué EVITAR</strong> en la calle, el transporte, la escuela o el trabajo.
+          </p>
+        </div>
+        <i class="fa-solid fa-heart-pulse absolute -right-4 -bottom-6 text-[150px] text-slate-950/10 pointer-events-none"></i>
+      </div>
+
+      <!-- Selector rápido de condición en Apoyo Ciudadano -->
+      <div id="support-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Tarjeta Detallada de Apoyo Ciudadano -->
+      <div id="support-detail-card" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Vista Rápida de Reglas de Oro Ciudadanas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg">
+            <i class="fa-solid fa-comment-dots"></i>
+          </div>
+          <h3 class="font-bold text-teal-950 text-base">1. Pregunta antes de ayudar</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Nunca tomes la silla de ruedas, el bastón ni el brazo de alguien sin preguntar primero: <em>"¿Necesitas apoyo? ¿Cómo prefieres que te ayude?"</em>.</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h3 class="font-bold text-sky-950 text-base">2. Dirígete a la persona</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Habla directamente con la persona con discapacidad o neurodivergencia, no únicamente con su acompañante o intérprete.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-bold text-amber-950 text-base">3. Respeta sus tiempos</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Ten paciencia al caminar, conversar o esperar en una fila. No completes sus frases ni apresures sus movimientos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECCIÓN 4: ADAPTADOR DE ACTIVIDADES Y TAREAS ESCOLARES                    -->
+    <!-- ========================================================================= -->
+    <section id="section-adaptador" class="hidden animate-fade-in space-y-6">
+      
+      <!-- Banner Apartado 4 -->
+      <div class="bg-gradient-to-r from-teal-700 via-cyan-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-2 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+            Apartado 4 • Para Docentes, Familiares y Ayudantes
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">Asistente de Adaptación de Actividades y Tareas</h2>
+          <p class="text-sm sm:text-base text-cyan-100 leading-relaxed">
+            Responde unas breves preguntas sobre tu rol, la condición del alumno y el ejercicio que deseas aplicar. Te daremos una <strong>propuesta paso a paso</strong> y un <strong>ejemplo concreto</strong> de cómo adaptarla.
+          </p>
+        </div>
+        <i class="fa-solid fa-chalkboard-user absolute -right-4 -bottom-6 text-[150px] text-white/10 pointer-events-none"></i>
+      </div>
+
+      <!-- Formulario Guiado de Preguntas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Columna Izquierda: Preguntas -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-md p-6 space-y-5">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+            <span class="w-7 h-7 rounded-lg bg-teal-600 text-white text-xs flex items-center justify-center font-black">?</span>
+            Cuéntanos sobre la actividad
+          </h3>
+
+          <!-- Pregunta 1: Rol -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-extrabold uppercase text-slate-600">1. ¿Cuál es tu rol?</label>
+            <select id="adapt-role" class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-slate-50 focus:outline-none focus:border-teal-600">
+              <option value="Docente de aula regular">👩‍🏫 Docente de aula regular</option>
+              <option value="Familiar (Mamá, Papá o Tutor)">👨‍👩‍👧 Familiar (Mamá, Papá o Tutor)</option>
+              <option value="Ayudante / Monitor / USAER">🤝 Ayudante / Monitor de apoyo</option>
+            </select>
+          </div>
+
+          <!-- Pregunta 2: Condición -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-extrabold uppercase text-slate-600">2. ¿Qué discapacidad o trastorno presenta?</label>
+            <select id="adapt-condition" onchange="updateCharacteristicsChips()" class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-slate-50 focus:outline-none focus:border-teal-600">
+              <option value="tea">♾️ TEA (Trastorno del Espectro Autista)</option>
+              <option value="tdah">⚡ TDAH (Déficit de Atención e Hiperactividad)</option>
+              <option value="aprendizaje">📖 Trastornos del Aprendizaje (Dislexia / Discalculia)</option>
+              <option value="intelectual">🧩 Discapacidad Intelectual</option>
+              <option value="visual">🧑‍🦯 Discapacidad Visual (Baja visión / Ceguera)</option>
+              <option value="auditiva">🤟 Discapacidad Auditiva</option>
+              <option value="motriz">♿ Discapacidad Motriz</option>
+              <option value="psicosocial">💚 Discapacidad Psicosocial</option>
+            </select>
+          </div>
+
+          <!-- Pregunta 3: Características específicas -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-extrabold uppercase text-slate-600">3. ¿Qué característica predomina en el alumno?</label>
+            <div id="adapt-characteristics" class="flex flex-wrap gap-1.5">
+              <!-- Cargado por JS -->
+            </div>
+          </div>
+
+          <!-- Pregunta 4: Tipo de actividad o ejercicio -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-extrabold uppercase text-slate-600">4. ¿Qué actividad, ejercicio o tarea deseas adaptar?</label>
+            <textarea id="adapt-task-input" rows="3" placeholder="Ej. Resolver 15 problemas escritos de matemáticas o leer un cuento largo y responder preguntas..." class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 focus:outline-none focus:border-teal-600"></textarea>
+          </div>
+
+          <button onclick="generateTaskAdaptation()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-extrabold text-sm shadow-lg btn-pop flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generar Adaptación y Ejemplo
+          </button>
+        </div>
+
+        <!-- Columna Derecha: Resultado con Ejemplo Antes / Después -->
+        <div id="adapt-result-panel" class="lg:col-span-7 bg-white rounded-3xl border-2 border-teal-200 shadow-md p-6 sm:p-8 flex flex-col justify-center">
+          <!-- Estado inicial o resultado generado -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400 mt-10">
+    <p class="font-semibold text-teal-300">CONECTA SIN BARRERAS • Plataforma Educativa de Concientización, Apoyo y Adaptación</p>
+    <p class="mt-1">Enfoque basado en el modelo social de la discapacidad y eliminación de Barreras para el Aprendizaje y la Participación (BAP).</p>
+  </footer>
+
+  <!-- ================= LÓGICA Y BASE DE DATOS EN JAVASCRIPT ================= -->
+  <script>
+    // ---------------- BASE DE DATOS COMPLETA (8 CONDICIONES: 5 DISCAPACIDADES + 3 TRASTORNOS) ----------------
+    const conditionsData = [
+      {
+        id: 'motriz',
+        category: 'discapacidad',
+        categoryLabel: 'Discapacidad Física',
+        name: 'Discapacidad Motriz',
+        icon: 'fa-wheelchair',
+        emoji: '♿',
+        color: 'indigo',
+        badgeBg: 'bg-indigo-100 text-indigo-800',
+        accentBg: 'bg-indigo-600',
+        shortDesc: 'Condición que limita de forma temporal o permanente la movilidad, postura o coordinación de una o varias partes del cuerpo (uso de silla de ruedas, muletas, prótesis o movilidad reducida).',
+        bap: [
+          { type: 'BAP Físicas / Arquitectónicas', detail: 'Escaleras sin rampas, banquetas rotas, baños estrechos o transporte público sin elevador.' },
+          { type: 'BAP Pedagógicas / Didácticas', detail: 'Pupitres fijos no adaptados, materiales colocados muy altos o actividades físicas sin variantes.' },
+          { type: 'BAP Actitudinales', detail: 'Sobreprotección, asumir que no pueden participar o bloquear rampas con autos y objetos.' }
+        ],
+        citizenDo: [
+          'Pregunta siempre "¿Necesitas ayuda y cómo te apoyo?" antes de empujar una silla de ruedas.',
+          'Mantén despejadas rampas, elevadores, pasillos y cajones de estacionamiento azul.',
+          'Al conversar por varios minutos, ponte a su altura visual si es cómodo para ambos.'
+        ],
+        citizenDont: [
+          'No te recargues ni muevas su silla de ruedas o muletas sin permiso (son parte de su espacio personal).',
+          'No tomes sus brazos o bastones de apoyo de forma sorpresiva, podrías hacerle perder el equilibrio.'
+        ],
+        gameTitle: 'Ingeniero de Rampas Seguras',
+        gameDesc: 'Ajusta la pendiente de la rampa para que una persona en silla de ruedas pueda subir con autonomía (norma accesible: entre 6% y 8%).'
+      },
+      {
+        id: 'visual',
+        category: 'discapacidad',
+        categoryLabel: 'Discapacidad Sensorial',
+        name: 'Discapacidad Visual',
+        icon: 'fa-eye-slash',
+        emoji: '🧑‍🦯',
+        color: 'cyan',
+        badgeBg: 'bg-cyan-100 text-cyan-800',
+        accentBg: 'bg-cyan-600',
+        shortDesc: 'Abarca tanto la ceguera total como la baja visión (dificultad para percibir formas, contrastes o detalles incluso usando lentes).',
+        bap: [
+          { type: 'BAP Comunicativas y Digitales', detail: 'Documentos impresos sin Braille o audio, páginas web sin texto alternativo (ALT) y bajo contraste de color.' },
+          { type: 'BAP Físicas', detail: 'Obstáculos en banquetas (ramas, postes, puestos), falta de guías podotáctiles y semáforos sin sonido.' },
+          { type: 'BAP Pedagógicas', detail: 'Explicar en el pizarrón diciendo "esto de aquí" sin describir verbalmente lo que se muestra.' }
+        ],
+        citizenDo: [
+          'Identifícate al acercarte ("Hola, soy Ana") y avisa cuando te retires del lugar.',
+          'Si te pide guía, ofrece tu codo u hombro para que camine medio paso detrás de ti.',
+          'Usa referencias espaciales exactas ("a tu izquierda", "a dos pasos") en lugar de "allá".'
+        ],
+        citizenDont: [
+          'No acaricies, distraigas ni alimentes a su perro guía mientras lleva puesto el arnés de trabajo.',
+          'No jales su bastón blanco ni le tomes del brazo empujándolo hacia adelante.'
+        ],
+        gameTitle: 'Explorador de Alto Contraste',
+        gameDesc: 'Un mensaje importante está oculto por bajo contraste. Calibra el contraste visual para hacerlo 100% legible.'
+      },
+      {
+        id: 'auditiva',
+        category: 'discapacidad',
+        categoryLabel: 'Discapacidad Sensorial',
+        name: 'Discapacidad Auditiva',
+        icon: 'fa-ear-deaf',
+        emoji: '🤟',
+        color: 'teal',
+        badgeBg: 'bg-teal-100 text-teal-800',
+        accentBg: 'bg-teal-600',
+        shortDesc: 'Disminución parcial (hipoacusia) o total (sordera) de la capacidad para escuchar sonidos. Muchas personas sordas se comunican mediante Lengua de Señas Mexicana (LSM).',
+        bap: [
+          { type: 'BAP Comunicativas', detail: 'Videos sin subtítulos, ausencia de intérpretes de Lengua de Señas y avisos únicamente por altavoz.' },
+          { type: 'BAP Pedagógicas', detail: 'Dictados rápidos, hablar dando la espalda hacia el pizarrón o falta de apoyos visuales.' },
+          { type: 'BAP Actitudinales', detail: 'Ignorar a la persona por no saber señas en lugar de usar escritura, gestos o mensajes en el celular.' }
+        ],
+        citizenDo: [
+          'Toca suavemente su hombro o haz una señal visual en su campo de visión para llamar su atención.',
+          'Habla de frente, con buena iluminación en tu rostro y vocalizando de forma natural (sin gritar).',
+          'Usa notas escritas, el bloc del celular o señas básicas si no conoces Lengua de Señas.'
+        ],
+        citizenDont: [
+          'No te tapes la boca, mastiques chicle ni gires la cabeza mientras hablas.',
+          'No grites ni exageres el movimiento de los labios (deforma la lectura labial).'
+        ],
+        gameTitle: 'Decodificador Visual de Comunicación',
+        gameDesc: 'Identifica las señas y señales visuales correctas para comunicarte sin barreras auditivas.'
+      },
+      {
+        id: 'intelectual',
+        category: 'discapacidad',
+        categoryLabel: 'Discapacidad Cognitiva',
+        name: 'Discapacidad Intelectual',
+        icon: 'fa-lightbulb',
+        emoji: '🧩',
+        color: 'amber',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        accentBg: 'bg-amber-600',
+        shortDesc: 'Se caracteriza por limitaciones significativas en el razonamiento, comprensión de ideas abstractas y habilidades adaptativas cotidianas (ej. Síndrome de Down).',
+        bap: [
+          { type: 'BAP Pedagógicas', detail: 'Instrucciones largas con lenguaje técnico, falta de ejemplos concretos y tiempos rígidos.' },
+          { type: 'BAP Comunicativas', detail: 'Señalética confusa en edificios, trámites burocráticos sin formato de "Lectura Fácil".' },
+          { type: 'BAP Actitudinales', detail: 'Tratar a jóvenes y adultos como si fueran niños pequeños o negarles su derecho a decidir.' }
+        ],
+        citizenDo: [
+          'Usa frases cortas, directas y en lenguaje sencillo, dando una instrucción a la vez.',
+          'Trátale siempre de acuerdo a su edad real (si es adulto, trátalo como adulto).',
+          'Ten paciencia y verifica amablemente si la información quedó clara.'
+        ],
+        citizenDont: [
+          'No uses diminutivos infantiles ("¿qué quieres, mi niño?") con adolescentes o adultos.',
+          'No hagas las cosas por ellos si pueden lograrlas con un poco más de tiempo o una explicación clara.'
+        ],
+        gameTitle: 'Traductor a Lectura Fácil',
+        gameDesc: 'Transforma un aviso bancario complejo y lleno de tecnicismos en un mensaje claro de Lectura Fácil.'
+      },
+      {
+        id: 'psicosocial',
+        category: 'discapacidad',
+        categoryLabel: 'Salud Mental',
+        name: 'Discapacidad Psicosocial',
+        icon: 'fa-heart-crack',
+        emoji: '💚',
+        color: 'emerald',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        accentBg: 'bg-emerald-600',
+        shortDesc: 'Limitaciones temporales o permanentes derivadas de condiciones de salud mental (como depresión severa, trastorno bipolar o esquizofrenia) que afectan la interacción diaria.',
+        bap: [
+          { type: 'BAP Actitudinales', detail: 'Estigma social, prejuicios, burlas o miedo injustificado hacia quienes viven con un diagnóstico.' },
+          { type: 'BAP Organizacionales', detail: 'Ambientes laborales o escolares hostiles, falta de flexibilidad ante citas médicas o crisis.' },
+          { type: 'BAP Comunicativas', detail: 'Minimizar sus emociones con frases como "échale ganas" o invalidar su malestar.' }
+        ],
+        citizenDo: [
+          'Escucha sin juzgar, con empatía y respeto hacia sus emociones.',
+          'Ofrece un espacio tranquilo y silencioso si notas que atraviesa un momento de ansiedad o crisis.',
+          'Respeta su privacidad y trata el tema con naturalidad y dignidad.'
+        ],
+        citizenDont: [
+          'No uses etiquetas ofensivas ("loco", "exagerado") ni minimices lo que siente.',
+          'No presiones ni interrogues bruscamente durante un episodio de crisis emocional.'
+        ],
+        gameTitle: 'Zona de Calma y Regulación',
+        gameDesc: 'Ayuda a equilibrar un entorno estresante seleccionando los apoyos que reducen la sobrecarga emocional.'
+      },
+      {
+        id: 'tea',
+        category: 'trastorno',
+        categoryLabel: 'Trastorno del Neurodesarrollo',
+        name: 'TEA (Trastorno del Espectro Autista)',
+        icon: 'fa-infinity',
+        emoji: '♾️',
+        color: 'purple',
+        badgeBg: 'bg-purple-100 text-purple-800',
+        accentBg: 'bg-purple-600',
+        shortDesc: 'Condición del neurodesarrollo que influye en cómo la persona percibe el mundo, procesa estímulos sensoriales (ruidos, luces) y se comunica o socializa. Cada persona en el espectro es única.',
+        bap: [
+          { type: 'BAP Sensoriales y Físicas', detail: 'Ruidos estridentes, luces parpadeantes o espacios saturados que provocan sobrecarga sensorial.' },
+          { type: 'BAP Comunicativas', detail: 'Uso excesivo de sarcasmos, dobles sentidos o falta de apoyos visuales (pictogramas).' },
+          { type: 'BAP Pedagógicas', detail: 'Cambios bruscos de rutina sin anticipación previa y actividades sin estructura clara.' }
+        ],
+        citizenDo: [
+          'Comunícate de manera clara, literal y directa (evita sarcasmos o metáforas confusas).',
+          'Anticipa los cambios de actividad o lugar con tiempo y apoyos visuales.',
+          'Si ves movimientos repetitivos (aleteo, balanceo), respétalos: le ayudan a autorregularse.'
+        ],
+        citizenDont: [
+          'No fuerces el contacto visual ni el contacto físico (abrazos o tocar su cabeza) si no lo desea.',
+          'No regañes ni juzgues a la persona o su familia ante una crisis por sobrecarga sensorial.'
+        ],
+        gameTitle: 'Agenda Visual con Pictogramas',
+        gameDesc: 'Ordena correctamente la secuencia visual de actividades para anticipar el día y evitar ansiedad.'
+      },
+      {
+        id: 'tdah',
+        category: 'trastorno',
+        categoryLabel: 'Trastorno del Neurodesarrollo',
+        name: 'TDAH (Déficit de Atención e Hiperactividad)',
+        icon: 'fa-bolt',
+        emoji: '⚡',
+        color: 'orange',
+        badgeBg: 'bg-orange-100 text-orange-800',
+        accentBg: 'bg-orange-600',
+        shortDesc: 'Condición neurobiológica caracterizada por dificultad para sostener la atención en tareas monótonas, impulsividad y alta necesidad de movimiento o actividad.',
+        bap: [
+          { type: 'BAP Pedagógicas', detail: 'Clases expositivas muy largas sin pausas activas, exceso de estímulos distractores y tareas sin dividir.' },
+          { type: 'BAP Actitudinales', detail: 'Etiquetar al estudiante como "flojo", "desobediente" o "problemático" por su neurodivergencia.' },
+          { type: 'BAP Organizacionales', detail: 'Falta de recordatorios visuales, agendas claras o tiempos segmentados.' }
+        ],
+        citizenDo: [
+          'Divide las tareas largas en pasos cortos con metas inmediatas.',
+          'Establece contacto visual amable antes de dar una indicación breve y clara.',
+          'Permite pausas activas o el uso de objetos sensoriales discretos para canalizar energía.'
+        ],
+        citizenDont: [
+          'No des sermones largos llenos de varias órdenes al mismo tiempo.',
+          'No ridiculices sus olvidos ni castigues quitando el recreo o el movimiento.'
+        ],
+        gameTitle: 'Misión Enfoque: Filtra Distracciones',
+        gameDesc: 'Haz clic únicamente en las tareas objetivo y evita las distracciones que aparecen en pantalla.'
+      },
+      {
+        id: 'aprendizaje',
+        category: 'trastorno',
+        categoryLabel: 'Trastorno del Neurodesarrollo',
+        name: 'Trastornos Específicos del Aprendizaje',
+        icon: 'fa-spell-check',
+        emoji: '📖',
+        color: 'rose',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        accentBg: 'bg-rose-600',
+        shortDesc: 'Dificultades persistentes para adquirir habilidades académicas específicas pese a tener inteligencia promedio: Dislexia (lectura), Disgrafía (escritura) y Discalculia (cálculo matemático).',
+        bap: [
+          { type: 'BAP Pedagógicas', detail: 'Evaluar únicamente mediante exámenes escritos extensos bajo presión de tiempo.' },
+          { type: 'BAP de Materiales', detail: 'Textos con letras muy juntas o fuentes decorativas difíciles de decodificar.' },
+          { type: 'BAP Actitudinales', detail: 'Obligar a leer en voz alta frente a todo el grupo causando vergüenza o ansiedad.' }
+        ],
+        citizenDo: [
+          'Ofrece tiempo extra para leer, escribir o realizar cálculos sin presionar.',
+          'Permite apoyos como calculadoras, audiolibros, correctores ortográficos o explicaciones orales.',
+          'Valora el contenido de sus ideas por encima de la ortografía o caligrafía.'
+        ],
+        citizenDont: [
+          'No asumas que tienen baja inteligencia ni los obligues a copiar planas repetitivas como castigo.',
+          'No los expongas a leer en público si les genera incomodidad.'
+        ],
+        gameTitle: 'Descifra el Texto (Simulador Dislexia)',
+        gameDesc: 'Experimenta cómo se perciben las letras invertidas y reconstruye la palabra clave usando pistas visuales.'
+      }
+    ];
+
+    // ---------------- ESTADO GLOBAL ----------------
+    let currentMainSection = 'concientizacion';
+    let currentFilter = 'all';
+    let selectedGameId = 'motriz';
+    let selectedSupportId = 'motriz';
+    let completedGames = new Set(JSON.parse(localStorage.getItem('conecta_completed_games') || '[]'));
+
+    function playTone(freq = 523.25, duration = '16n') {
+      try {
+        if (typeof Tone !== 'undefined') {
+          if (Tone.context && Tone.context.state !== 'running') Tone.start().catch(() => {});
+          const synth = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.2 }
+          }).toDestination();
+          synth.triggerAttackRelease(freq, duration);
+        }
+      } catch (e) {}
+    }
+
+    function markGameCompleted(id) {
+      if (!completedGames.has(id)) {
+        completedGames.add(id);
+        localStorage.setItem('conecta_completed_games', JSON.stringify([...completedGames]));
+      }
+      updateBadgesCounter();
+      renderGamesSelector();
+    }
+
+    function updateBadgesCounter() {
+      const count = completedGames.size;
+      const mob = document.getElementById('mobile-badges-count');
+      const desk = document.getElementById('desktop-badges-count');
+      if (mob) mob.innerText = `${count} / 8`;
+      if (desk) desk.innerText = `${count} de 8 Condiciones`;
+    }
+
+    // ---------------- NAVEGACIÓN ENTRE LOS 4 APARTADOS ----------------
+    function switchMainSection(sectionName) {
+      if (typeof tdahTimer !== 'undefined' && tdahTimer) clearInterval(tdahTimer);
+      currentMainSection = sectionName;
+
+      // Ocultar todas las secciones y mostrar solo la elegida
+      ['concientizacion', 'juegos', 'apoyo', 'adaptador'].forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        const btn = document.getElementById(`nav-${sec}`);
+        if (el) {
+          if (sec === sectionName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        if (btn) {
+          if (sec === sectionName) {
+            btn.className = 'nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-teal-500 text-slate-950 shadow';
+          } else {
+            btn.className = 'nav-tab px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-300 hover:bg-slate-700';
+          }
+        }
+      });
+
+      // Renderizar el contenido correspondiente de cada apartado
+      if (sectionName === 'concientizacion') {
+        renderAwarenessGrid();
+      } else if (sectionName === 'juegos') {
+        renderGamesSelector();
+        loadMiniGame(selectedGameId);
+      } else if (sectionName === 'apoyo') {
+        renderSupportDetail(selectedSupportId);
+      } else if (sectionName === 'adaptador') {
+        updateCharacteristicsChips();
+        generateTaskAdaptation();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------- SECCIÓN 1: CONCIENTIZACIÓN Y BAP ----------------
+    function filterConditions(cat) {
+      currentFilter = cat;
+      ['all', 'discapacidad', 'trastorno'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (btn) {
+          btn.className = (f === cat)
+            ? 'filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition-all'
+            : 'filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-teal-50 transition-all';
+        }
+      });
+      renderAwarenessGrid();
+    }
+
+    function renderAwarenessGrid() {
+      const grid = document.getElementById('awareness-grid');
+      if (!grid) return;
+
+      const filtered = currentFilter === 'all'
+        ? conditionsData
+        : conditionsData.filter(c => c.category === currentFilter);
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+          <div class="p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl ${c.accentBg} text-white flex items-center justify-center text-2xl shadow-sm">
+                  ${c.emoji}
+                </div>
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${c.badgeBg}">${c.categoryLabel}</span>
+                  <h3 class="text-lg font-bold text-slate-900 mt-0.5">${c.name}</h3>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.shortDesc}</p>
+
+            <!-- Clasificación de BAP que enfrenta -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-road-barrier text-rose-500"></i>
+                BAP que enfrenta según su clasificación:
+              </p>
+              <ul class="space-y-2">
+                ${c.bap.map(b => `
+                  <li class="text-xs leading-relaxed bg-white p-2.5 rounded-xl border border-slate-100">
+                    <span class="font-extrabold text-slate-900 block">${b.type}:</span>
+                    <span class="text-slate-600">${b.detail}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Accesos directos a Juego, Apoyo y Adaptador -->
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="selectedGameId='${c.id}'; switchMainSection('juegos');" class="flex-1 py-2.5 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center gap-1 btn-pop">
+                <i class="fa-solid fa-gamepad"></i> Jugar
+              </button>
+              <button onclick="selectedSupportId='${c.id}'; switchMainSection('apoyo');" class="flex-1 py-2.5 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold flex items-center justify-center gap-1 btn-pop">
+                <i class="fa-solid fa-hand-holding-heart"></i> Apoyar
+              </button>
+              <button onclick="document.getElementById('adapt-condition').value='${c.id}'; switchMainSection('adaptador');" class="flex-1 py-2.5 px-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-extrabold flex items-center justify-center gap-1 btn-pop">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Adaptar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------- SECCIÓN 2: JUEGOS INTERACTIVOS POR CONDICIÓN ----------------
+    function renderGamesSelector() {
+      const container = document.getElementById('games-selector-grid');
+      container.innerHTML = conditionsData.map(c => {
+        const isSelected = c.id === selectedGameId;
+        const isCompleted = completedGames.has(c.id);
+        return `
+          <button onclick="loadMiniGame('${c.id}')" class="p-3 rounded-2xl border-2 text-left transition-all relative flex items-center gap-2.5 ${
+            isSelected 
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' 
+              : 'bg-white text-slate-800 border-slate-200 hover:border-indigo-300'
+          }">
+            <span class="text-2xl">${c.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold truncate">${c.name.split(' (')[0]}</p>
+              <p class="text-[10px] ${isSelected ? 'text-indigo-200' : 'text-slate-500'} truncate">
+                ${isCompleted ? '✅ Completado' : 'Jugar ahora'}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    let tdahTimer = null;
+
+    function loadMiniGame(id) {
+      if (tdahTimer) clearInterval(tdahTimer);
+      selectedGameId = id;
+      renderGamesSelector();
+      const cond = conditionsData.find(c => c.id === id);
+      const arena = document.getElementById('active-game-arena');
+
+      let gameBodyHTML = '';
+
+      // 1. JUEGO DISCAPACIDAD MOTRIZ: Calibrador de Rampa Accesible
+      if (id === 'motriz') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div class="bg-slate-900 rounded-2xl p-6 text-white flex flex-col items-center justify-center relative overflow-hidden">
+              <div class="w-full max-w-md h-36 flex items-end justify-between relative border-b-4 border-slate-600 pb-1">
+                <div class="text-3xl z-10" id="ramp-avatar" style="transition: transform 0.5s ease;">🧑‍🦽</div>
+                <div id="ramp-visual" class="h-2 bg-amber-400 origin-bottom-left rounded-full" style="width: 240px; transform: rotate(-18deg); transition: transform 0.2s;"></div>
+                <div class="w-16 h-20 bg-indigo-500 rounded-t-xl flex items-center justify-center text-xs font-bold">Entrada</div>
+              </div>
+              <p class="mt-4 text-sm font-bold text-amber-300">Pendiente actual: <span id="ramp-val">18</span>%</p>
+            </div>
+            <input type="range" id="ramp-slider" min="2" max="25" value="18" oninput="updateRampPreview(this.value)" class="w-full accent-indigo-600 cursor-pointer h-3 bg-slate-200 rounded-lg">
+            <button onclick="checkMotrizGame()" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm btn-pop">
+              Probar Subida en Rampa
+            </button>
+          </div>
+        `;
+      }
+
+      // 2. JUEGO DISCAPACIDAD VISUAL: Simulador de Bajo Contraste
+      else if (id === 'visual') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div id="contrast-box" class="rounded-2xl p-6 border-2 border-slate-200 text-center transition-all" style="background-color: #f1f5f9; color: #e2e8f0;">
+              <p class="text-xs uppercase font-bold mb-2">Señalización de Estación de Transporte</p>
+              <p class="text-2xl font-black">ANDÉN 4: SALIDA ACCESIBLE Y ELEVADOR</p>
+              <p class="text-xs mt-2">Suba el contraste para que una persona con baja visión pueda leerlo.</p>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>Contraste: <span id="contrast-pct">15</span>%</span>
+              <span>Meta WCAG: 85% o más</span>
+            </div>
+            <input type="range" id="contrast-slider" min="10" max="100" value="15" oninput="updateContrastPreview(this.value)" class="w-full accent-cyan-600 cursor-pointer h-3 bg-slate-200 rounded-lg">
+            <button onclick="checkVisualGame()" class="w-full py-3.5 rounded-2xl bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-sm btn-pop">
+              Verificar Legibilidad
+            </button>
+          </div>
+        `;
+      }
+
+      // 3. JUEGO DISCAPACIDAD AUDITIVA: Empareja Señas y Apoyos Visuales
+      else if (id === 'auditiva') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 text-center">
+              <p class="text-xs font-bold text-teal-700 uppercase">Situación en el Aula:</p>
+              <p class="text-base font-bold text-slate-800 mt-1">Se proyectará un video explicativo y suena una alarma de evacuación. ¿Qué combinación elimina las barreras auditivas?</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="checkQuizGame('auditiva', false)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 text-left text-xs font-bold bg-white">
+                🔊 Subir las bocinas al 100% y repetir el audio dos veces.
+              </button>
+              <button onclick="checkQuizGame('auditiva', true)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 text-left text-xs font-bold bg-white">
+                🤟 Activar subtítulos descriptivos, recuadro de Lengua de Señas y luz estroboscópica de alerta.
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. JUEGO DISCAPACIDAD INTELECTUAL: Traductor a Lectura Fácil
+      else if (id === 'intelectual') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+              <p class="text-[11px] font-extrabold text-amber-800 uppercase">Texto Original (Difícil):</p>
+              <p class="text-xs italic text-slate-700 mt-1">"El solicitante deberá consignar la documentación probatoria en la ventanilla contigua previo a la expiración del plazo estipulado."</p>
+            </div>
+            <p class="text-xs font-bold text-slate-700">Elige la versión correcta en formato <strong>Lectura Fácil</strong>:</p>
+            <div class="space-y-2.5">
+              <button onclick="checkQuizGame('intelectual', true)" class="w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 text-left text-xs font-bold bg-white">
+                📄 "Entrega tus papeles en la ventanilla de al lado antes de las 2:00 PM."
+              </button>
+              <button onclick="checkQuizGame('intelectual', false)" class="w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 text-left text-xs font-bold bg-white">
+                📜 "Queda estrictamente prohibido omitir los requisitos administrativos vigentes."
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. JUEGO DISCAPACIDAD PSICOSOCIAL: Crea un Entorno de Apoyo y Calma
+      else if (id === 'psicosocial') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <p class="text-xs font-bold text-slate-700">Un compañero atraviesa un episodio de ansiedad intensa en la escuela. Selecciona las <strong>2 acciones</strong> que ayudan (toca ambas):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="psico-grid">
+              <button onclick="selectPsicoCard(this, true)" class="p-4 rounded-2xl border-2 border-slate-200 text-left text-xs font-bold bg-white transition-all">
+                🌿 Acompañarlo a un espacio tranquilo y escuchar sin juzgar.
+              </button>
+              <button onclick="selectPsicoCard(this, false)" class="p-4 rounded-2xl border-2 border-slate-200 text-left text-xs font-bold bg-white transition-all">
+                📢 Decirle frente a todos que "no sea exagerado y le eche ganas".
+              </button>
+              <button onclick="selectPsicoCard(this, true)" class="p-4 rounded-2xl border-2 border-slate-200 text-left text-xs font-bold bg-white transition-all">
+                🫁 Respetar su ritmo de respiración y preguntar qué necesita.
+              </button>
+              <button onclick="selectPsicoCard(this, false)" class="p-4 rounded-2xl border-2 border-slate-200 text-left text-xs font-bold bg-white transition-all">
+                ❓ Hacerle muchas preguntas rápidas al mismo tiempo.
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. JUEGO TEA: Ordena la Agenda Visual con Pictogramas
+      else if (id === 'tea') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <p class="text-xs font-bold text-slate-700">Ordena la secuencia visual de rutinas haciendo clic en el orden lógico (1° Entrada → 2° Clase → 3° Recreo):</p>
+            <div class="flex flex-wrap gap-2 justify-center bg-purple-50 p-3 rounded-2xl border border-purple-200 min-h-[54px]" id="tea-sequence-slots">
+              <span class="text-xs text-purple-400 font-semibold self-center">Tu secuencia aparecerá aquí...</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3" id="tea-cards">
+              <button onclick="pickTeaStep(this, 2, '📚 2. Clase')" class="p-4 rounded-2xl bg-white border-2 border-purple-200 hover:border-purple-600 text-center font-bold text-xs shadow-sm">
+                <span class="text-2xl block mb-1">📚</span> Clase
+              </button>
+              <button onclick="pickTeaStep(this, 3, '⚽ 3. Recreo')" class="p-4 rounded-2xl bg-white border-2 border-purple-200 hover:border-purple-600 text-center font-bold text-xs shadow-sm">
+                <span class="text-2xl block mb-1">⚽</span> Recreo
+              </button>
+              <button onclick="pickTeaStep(this, 1, '🏫 1. Entrada')" class="p-4 rounded-2xl bg-white border-2 border-purple-200 hover:border-purple-600 text-center font-bold text-xs shadow-sm">
+                <span class="text-2xl block mb-1">🏫</span> Entrada
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 7. JUEGO TDAH: Atrapa las Metas Cortas y Evita Distracciones
+      else if (id === 'tdah') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between bg-orange-50 px-4 py-2.5 rounded-2xl border border-orange-200 text-xs font-extrabold">
+              <span class="text-orange-800">Toca solo las 🎯 METAS (3 puntos para ganar)</span>
+              <span class="text-slate-800">Aciertos: <span id="tdah-score">0</span>/3</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3" id="tdah-board">
+              <!-- Generado por intervalo -->
+            </div>
+          </div>
+        `;
+      }
+
+      // 8. JUEGO TRASTORNOS DEL APRENDIZAJE (DISLEXIA): Descifra la Palabra
+      else if (id === 'aprendizaje') {
+        gameBodyHTML = `
+          <div class="space-y-4">
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 text-center space-y-2">
+              <p class="text-xs font-bold text-rose-700 uppercase">Simulación de letras invertidas (Dislexia):</p>
+              <p class="text-2xl font-black tracking-widest text-slate-800">q l a n e t a &nbsp; t i e r r a</p>
+              <p class="text-xs text-slate-600">Con apoyo visual (🌍) y tipografía clara, ¿qué palabra es?</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="checkQuizGame('aprendizaje', true)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-rose-500 font-extrabold text-xs bg-white">
+                🌍 Planeta Tierra
+              </button>
+              <button onclick="checkQuizGame('aprendizaje', false)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-rose-500 font-extrabold text-xs bg-white">
+                🪴 Planta Tierna
+              </button>
+              <button onclick="checkQuizGame('aprendizaje', false)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-rose-500 font-extrabold text-xs bg-white">
+                🍽️ Plato Tibio
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      arena.innerHTML = `
+        <div class="bg-slate-900 text-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">${cond.emoji}</span>
+            <div>
+              <span class="text-[10px] uppercase font-extrabold tracking-widest text-cyan-300">${cond.name}</span>
+              <h3 class="text-lg sm:text-xl font-bold">${cond.gameTitle}</h3>
+            </div>
+          </div>
+          ${completedGames.has(cond.id) ? '<span class="px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">✅ Reto Superado</span>' : ''}
+        </div>
+        <div class="p-6 space-y-5">
+          <p class="text-sm text-slate-600">${cond.gameDesc}</p>
+          ${gameBodyHTML}
+          <div id="game-feedback-banner" class="hidden p-4 rounded-2xl text-xs font-bold border-2"></div>
+        </div>
+      `;
+
+      if (id === 'tdah') startTdahMiniGame();
+    }
+
+    // Funciones auxiliares de los 8 minijuegos
+    function showGameFeedback(ok, msg, condId) {
+      const fb = document.getElementById('game-feedback-banner');
+      fb.classList.remove('hidden');
+      if (ok) {
+        playTone(659.25, '8n');
+        fb.className = 'p-4 rounded-2xl text-xs font-bold border-2 bg-emerald-50 border-emerald-500 text-emerald-900';
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> ${msg}`;
+        if (condId) markGameCompleted(condId);
+      } else {
+        playTone(220, '8n');
+        fb.className = 'p-4 rounded-2xl text-xs font-bold border-2 bg-rose-50 border-rose-500 text-rose-900';
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> ${msg}`;
+      }
+    }
+
+    function updateRampPreview(val) {
+      document.getElementById('ramp-val').innerText = val;
+      document.getElementById('ramp-visual').style.transform = `rotate(-${val}deg)`;
+    }
+
+    function checkMotrizGame() {
+      const val = parseInt(document.getElementById('ramp-slider').value, 10);
+      if (val >= 6 && val <= 8) {
+        document.getElementById('ramp-avatar').style.transform = 'translate(210px, -65px)';
+        showGameFeedback(true, '¡Excelente! Una pendiente del 6% al 8% permite subir con esfuerzo seguro y sin riesgo de volcadura.', 'motriz');
+      } else if (val > 8) {
+        showGameFeedback(false, 'Demasiado empinada: la silla de ruedas podría resbalar hacia atrás. Intenta entre 6% y 8%.');
+      } else {
+        showGameFeedback(false, 'Demasiado baja: no alcanza la altura del escalón de entrada. Prueba entre 6% y 8%.');
+      }
+    }
+
+    function updateContrastPreview(val) {
+      document.getElementById('contrast-pct').innerText = val;
+      const box = document.getElementById('contrast-box');
+      if (val >= 85) {
+        box.style.backgroundColor = '#0f172a';
+        box.style.color = '#facc15';
+      } else if (val >= 50) {
+        box.style.backgroundColor = '#64748b';
+        box.style.color = '#f8fafc';
+      } else {
+        box.style.backgroundColor = '#f1f5f9';
+        box.style.color = '#cbd5e1';
+      }
+    }
+
+    function checkVisualGame() {
+      const val = parseInt(document.getElementById('contrast-slider').value, 10);
+      if (val >= 85) {
+        showGameFeedback(true, '¡Contraste accesible logrado! Ahora cualquier persona con baja visión puede orientarse con autonomía.', 'visual');
+      } else {
+        showGameFeedback(false, 'El contraste aún es bajo. Desliza hasta 85% o más para cumplir con las pautas de accesibilidad.');
+      }
+    }
+
+    function checkQuizGame(condId, isCorrect) {
+      if (isCorrect) {
+        showGameFeedback(true, '¡Correcto! Has elegido la adaptación inclusiva que elimina la barrera.', condId);
+      } else {
+        showGameFeedback(false, 'Esa opción mantiene la barrera. Intenta con la alternativa que brinda apoyo real.');
+      }
+    }
+
+    let psicoSelectedCount = 0;
+    function selectPsicoCard(btn, isGood) {
+      if (isGood) {
+        if (!btn.dataset.done) {
+          btn.dataset.done = '1';
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left text-xs font-bold text-emerald-900';
+          psicoSelectedCount++;
+          playTone(587.33, '16n');
+          if (psicoSelectedCount >= 2) {
+            psicoSelectedCount = 0;
+            showGameFeedback(true, '¡Muy bien! La escucha empática y un espacio calmado reducen la sobrecarga emocional.', 'psicosocial');
+          }
+        }
+      } else {
+        showGameFeedback(false, 'Juzgar o presionar aumenta la crisis. Elige las acciones empáticas.');
+      }
+    }
+
+    let teaOrder = [];
+    function pickTeaStep(btn, stepNum, label) {
+      if (teaOrder.length === 0) teaOrder = [];
+      teaOrder.push({ stepNum, label });
+      btn.disabled = true;
+      btn.classList.add('opacity-40');
+
+      const slots = document.getElementById('tea-sequence-slots');
+      slots.innerHTML = teaOrder.map(s => `<span class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">${s.label}</span>`).join('');
+
+      if (teaOrder.length === 3) {
+        const isCorrect = teaOrder[0].stepNum === 1 && teaOrder[1].stepNum === 2 && teaOrder[2].stepNum === 3;
+        if (isCorrect) {
+          teaOrder = [];
+          showGameFeedback(true, '¡Secuencia perfecta! Anticipar las rutinas con pictogramas da tranquilidad y estructura.', 'tea');
+        } else {
+          teaOrder = [];
+          showGameFeedback(false, 'El orden no coincide con la rutina escolar. Reiniciando tarjetas...');
+          setTimeout(() => loadMiniGame('tea'), 1400);
+        }
+      }
+    }
+
+    function startTdahMiniGame() {
+      let score = 0;
+      const board = document.getElementById('tdah-board');
+      if (!board) return;
+
+      const renderBoard = () => {
+        const targetIdx = Math.floor(Math.random() * 6);
+        const distractors = ['📱 Notificación', '🎮 Ruido', '📺 Alerta', '💬 Chat', '🔔 Distractor'];
+        let html = '';
+        for (let i = 0; i < 6; i++) {
+          if (i === targetIdx) {
+            html += `<button onclick="hitTdahTarget(true)" class="p-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs shadow">🎯 META CORTA</button>`;
+          } else {
+            const d = distractors[i % distractors.length];
+            html += `<button onclick="hitTdahTarget(false)" class="p-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs">${d}</button>`;
+          }
+        }
+        board.innerHTML = html;
+      };
+
+      window.hitTdahTarget = (isTarget) => {
+        if (isTarget) {
+          score++;
+          playTone(659.25, '16n');
+          const scEl = document.getElementById('tdah-score');
+          if (scEl) scEl.innerText = score;
+          if (score >= 3) {
+            clearInterval(tdahTimer);
+            showGameFeedback(true, '¡Lo lograste! Dividir el trabajo en metas cortas facilita el enfoque sostenido.', 'tdah');
+          } else {
+            renderBoard();
+          }
+        } else {
+          playTone(220, '16n');
+        }
+      };
+
+      renderBoard();
+      tdahTimer = setInterval(renderBoard, 2200);
+    }
+
+    // ---------------- SECCIÓN 3: GUÍA CIUDADANA ("¿CÓMO BRINDAR APOYO?") ----------------
+    function renderSupportTabs() {
+      const tabs = document.getElementById('support-tabs');
+      tabs.innerHTML = conditionsData.map(c => {
+        const active = c.id === selectedSupportId;
+        return `
+          <button onclick="renderSupportDetail('${c.id}')" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 border-2 transition-all ${
+            active 
+              ? 'bg-amber-500 text-slate-950 border-amber-500 shadow' 
+              : 'bg-white text-slate-700 border-slate-200 hover:border-amber-300'
+          }">
+            <span>${c.emoji}</span>
+            <span>${c.name.split(' (')[0]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSupportDetail(id) {
+      selectedSupportId = id;
+      renderSupportTabs();
+      const c = conditionsData.find(item => item.id === id);
+      const card = document.getElementById('support-detail-card');
+
+      card.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl ${c.accentBg} text-white flex items-center justify-center text-3xl shadow">
+                ${c.emoji}
+              </div>
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${c.badgeBg}">${c.categoryLabel}</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Cómo apoyar a una persona con ${c.name}</h3>
+              </div>
+            </div>
+            <button onclick="selectedGameId='${c.id}'; switchMainSection('juegos');" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold flex items-center gap-2 btn-pop">
+              <i class="fa-solid fa-gamepad"></i> Probar su minijuego
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Qué SÍ hacer -->
+            <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-black text-emerald-900 uppercase flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i> Qué SÍ hacer como ciudadano
+              </h4>
+              <ul class="space-y-2.5">
+                ${c.citizenDo.map(item => `
+                  <li class="text-xs sm:text-sm text-slate-800 flex items-start gap-2.5 bg-white p-3 rounded-xl border border-emerald-100">
+                    <span class="text-emerald-600 font-black mt-0.5">✓</span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Qué EVITAR -->
+            <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-black text-rose-900 uppercase flex items-center gap-2">
+                <i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i> Qué EVITAR hacer
+              </h4>
+              <ul class="space-y-2.5">
+                ${c.citizenDont.map(item => `
+                  <li class="text-xs sm:text-sm text-slate-800 flex items-start gap-2.5 bg-white p-3 rounded-xl border border-rose-100">
+                    <span class="text-rose-600 font-black mt-0.5">✕</span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- SECCIÓN 4: ADAPTADOR DE ACTIVIDADES Y TAREAS ESCOLARES ----------------
+    const adaptationProfiles = {
+      tea: {
+        characteristics: ['Necesita estructura visual y anticipación', 'Sensibilidad al ruido o sobrecarga visual', 'Comunicación no verbal o literal'],
+        exampleOriginal: 'Leer un texto de 2 páginas sobre el ciclo del agua y redactar un resumen libre de 15 renglones.',
+        exampleAdapted: 'Presentar el ciclo del agua en 4 tarjetas con pictogramas secuenciados (1. Sol calienta → 2. Sube vapor → 3. Se forma nube → 4. Cae lluvia). El alumno ordena las tarjetas y une cada imagen con una frase corta.',
+        tips: [
+          'Elimina instrucciones largas y usa pasos numerados con iconos o pictogramas.',
+          'Anticipa cuánto durará la tarea usando un reloj visual o temporizador.',
+          'Permite que responda señalando, ordenando tarjetas o completando espacios en lugar de escribir textos extensos.'
+        ]
+      },
+      tdah: {
+        characteristics: ['Se distrae con facilidad en tareas largas', 'Alta necesidad de movimiento e impulsividad', 'Dificultad para organizar varios pasos'],
+        exampleOriginal: 'Hoja con 20 operaciones matemáticas seguidas para resolver en silencio durante 40 minutos.',
+        exampleAdapted: 'Dividir la hoja en 3 bloques de 5 ejercicios cada uno. Al terminar cada bloque, realiza una pausa activa de 1 minuto (repartir material o estirarse) y marca una casilla de logro.',
+        tips: [
+          'Entrega una hoja limpia con pocos ejercicios por página (sin dibujos distractores en los bordes).',
+          'Subraya con marcatextos las palabras clave de cada instrucción (ej. SUMA, ENCIERRA, UNE).',
+          'Ubica su lugar lejos de ventanas o puertas y establece metas cortas de 10 minutos.'
+        ]
+      },
+      aprendizaje: {
+        characteristics: ['Dislexia (confusión o lentitud al leer)', 'Disgrafía (dificultad motora al escribir)', 'Discalculia (dificultad con números y símbolos)'],
+        exampleOriginal: 'Dictado rápido de 15 oraciones y examen escrito con límite estricto de tiempo.',
+        exampleAdapted: 'Entregar el texto impreso con letra grande (Arial/OpenDyslexic 14pt), interlineado amplio (1.5) y palabras clave resaltadas. Permitir responder de forma oral o completando opciones múltiples sin penalizar ortografía.',
+        tips: [
+          'Usa fondos color crema o pastel suave en hojas impresas para reducir el cansancio visual.',
+          'Permite apoyo de tabla pitagórica, recta numérica o calculadora en problemas de razonamiento.',
+          'Evalúa la comprensión del tema oralmente en lugar de depender solo de la escritura.'
+        ]
+      },
+      intelectual: {
+        characteristics: ['Requiere lenguaje concreto y cotidiano', 'Aprende mejor manipulando objetos reales', 'Necesita modelado paso a paso'],
+        exampleOriginal: 'Explicar el concepto abstracto de fracciones mediante definiciones en el pizarrón.',
+        exampleAdapted: 'Usar piezas concretas (plastilina, frutas de juguete o círculos de papel recortables) para partir un entero en mitades y cuartos, asociando cada pieza con una etiqueta visual clara.',
+        tips: [
+          'Redacta las instrucciones en formato Lectura Fácil: una sola idea por renglón.',
+          'Muestra primero un ejemplo ya resuelto antes de pedirle que inicie.',
+          'Refuerza cada avance inmediato con retroalimentación positiva y específica.'
+        ]
+      },
+      visual: {
+        characteristics: ['Baja visión (requiere macrotipo y contraste)', 'Ceguera total (requiere relieve y audio)'],
+        exampleOriginal: 'Mapa impreso a colores tenues para identificar los estados de la República.',
+        exampleAdapted: 'Imprimir el mapa ampliado (tamaño doble carta) con contornos remarcados en silicón frío o estambre (relieve táctil) y etiquetas en macrotipo negro sobre fondo amarillo o Braille.',
+        tips: [
+          'Describe en voz alta todo lo que anotes en el pizarrón o proyectes en diapositivas.',
+          'Usa marcadores negros gruesos sobre hojas blancas y evita colores claros como amarillo o verde pálido.',
+          'Permite entregar tareas mediante notas de voz o lector de pantalla.'
+        ]
+      },
+      auditiva: {
+        characteristics: ['Usuario de Lengua de Señas (LSM)', 'Lectura labial y apoyo visual'],
+        exampleOriginal: 'Dictado oral de preguntas de historia y reproducción de un documental sin subtítulos.',
+        exampleAdapted: 'Proyectar las preguntas por escrito en el pizarrón acompañadas de imágenes de referencia y activar subtítulos descriptivos en el video.',
+        tips: [
+          'Asegúrate de que te mire antes de comenzar a explicar y nunca hables dando la espalda.',
+          'Crea un glosario visual con las palabras nuevas de la clase (palabra + imagen + seña).',
+          'En trabajos en equipo, fomenta la comunicación mediante pizarrón portátil o tarjetas.'
+        ]
+      },
+      motriz: {
+        characteristics: ['Dificultad para sujetar lápiz o recortar', 'Uso de silla de ruedas o movilidad reducida'],
+        exampleOriginal: 'Copiar un cuestionario de 10 preguntas del pizarrón al cuaderno y recortar figuras pequeñas.',
+        exampleAdapted: 'Entregar el cuestionario ya impreso para que solo marque o encierre la respuesta correcta con plumón grueso, o permitir responder en tablet/computadora.',
+        tips: [
+          'Adapta lápices con engrosadores de espuma o usa plumones triangulares fáciles de sujetar.',
+          'Fija la hoja a la mesa con cinta adhesiva para que no se resbale al escribir.',
+          'En educación física o artes, adapta las herramientas (pinceles con mango ancho, pelotas ligeras).'
+        ]
+      },
+      psicosocial: {
+        characteristics: ['Ansiedad ante exposición pública o exámenes', 'Fatiga emocional o cambios de ánimo'],
+        exampleOriginal: 'Exposición oral obligatoria individual frente a todo el salón con cronómetro.',
+        exampleAdapted: 'Permitir presentar su proyecto en equipo pequeño, mediante un video grabado previamente o entregando una infografía creativa con apoyo del docente.',
+        tips: [
+          'Ofrece opciones de participación para que el alumno sienta control y seguridad.',
+          'Acuerda una señal discreta por si necesita salir 3 minutos a tomar agua y regularse.',
+          'Divide los proyectos finales en entregas parciales para evitar el agobio.'
+        ]
+      }
+    };
+
+    let selectedCharacteristic = '';
+
+    function updateCharacteristicsChips() {
+      const condKey = document.getElementById('adapt-condition').value;
+      const profile = adaptationProfiles[condKey];
+      const container = document.getElementById('adapt-characteristics');
+      selectedCharacteristic = profile.characteristics[0];
+
+      container.innerHTML = profile.characteristics.map((ch, idx) => `
+        <button type="button" onclick="selectCharChip(this, '${ch}')" class="char-chip px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all text-left ${
+          idx === 0 
+            ? 'bg-teal-600 text-white border-teal-600' 
+            : 'bg-slate-100 text-slate-700 border-slate-200 hover:border-teal-400'
+        }">
+          ${ch}
+        </button>
+      `).join('');
+    }
+
+    function selectCharChip(btn, text) {
+      selectedCharacteristic = text;
+      document.querySelectorAll('.char-chip').forEach(b => {
+        b.className = 'char-chip px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all text-left bg-slate-100 text-slate-700 border-slate-200 hover:border-teal-400';
+      });
+      btn.className = 'char-chip px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all text-left bg-teal-600 text-white border-teal-600';
+    }
+
+    function generateTaskAdaptation() {
+      const role = document.getElementById('adapt-role').value;
+      const condKey = document.getElementById('adapt-condition').value;
+      const customTask = document.getElementById('adapt-task-input').value.trim();
+      const condInfo = conditionsData.find(c => c.id === condKey);
+      const profile = adaptationProfiles[condKey];
+      const panel = document.getElementById('adapt-result-panel');
+
+      playTone(587.33, '16n');
+
+      const originalText = customTask ? `"${customTask}"` : profile.exampleOriginal;
+      const adaptedText = customTask 
+        ? `Para adaptar la actividad "${customTask}" considerando que ${selectedCharacteristic.toLowerCase()}, reduce la carga de texto, divide la tarea en 3 pasos cortos con apoyos visuales/concretos y permite que demuestre lo aprendido de forma oral, señalando o manipulando material (tal como se muestra en el ejemplo modelo abajo).`
+        : profile.exampleAdapted;
+
+      panel.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-900 text-[10px] font-extrabold uppercase">
+                Plan de Apoyo para ${role}
+              </span>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 flex items-center gap-2">
+                <span>${condInfo.emoji}</span> Adaptación para ${condInfo.name}
+              </h3>
+              <p class="text-xs text-slate-500 font-semibold mt-0.5">Enfoque: ${selectedCharacteristic}</p>
+            </div>
+          </div>
+
+          <!-- Comparativa Antes vs Después -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-1.5">
+              <p class="text-[11px] font-black uppercase text-rose-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-xmark"></i> Actividad Original (Con Barreras)
+              </p>
+              <p class="text-xs text-slate-700 leading-relaxed">${originalText}</p>
+            </div>
+
+            <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-4 space-y-1.5">
+              <p class="text-[11px] font-black uppercase text-teal-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-check"></i> Ejemplo de Actividad Adaptada
+              </p>
+              <p class="text-xs text-slate-800 font-medium leading-relaxed">
+                ${customTask ? adaptedText : profile.exampleAdapted}
+              </p>
+              ${customTask ? `<p class="text-[11px] text-teal-800 pt-2 border-t border-teal-200/80"><strong>Ejemplo práctico de referencia:</strong> ${profile.exampleAdapted}</p>` : ''}
+            </div>
+          </div>
+
+          <!-- Recomendaciones clave -->
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-2">
+            <p class="text-xs font-black text-amber-900 uppercase flex items-center gap-1.5">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i> Ajustes razonables recomendados para aplicar hoy:
+            </p>
+            <ul class="space-y-1.5">
+              ${profile.tips.map(t => `
+                <li class="text-xs text-slate-700 flex items-start gap-2">
+                  <i class="fa-solid fa-angle-right text-teal-600 mt-0.5"></i>
+                  <span>${t}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- ARRANQUE INICIAL ----------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBadgesCounter();
+      renderAwarenessGrid();
+      updateCharacteristicsChips();
+      generateTaskAdaptation();
+    });
+  </script>
+</body>
+</html>
